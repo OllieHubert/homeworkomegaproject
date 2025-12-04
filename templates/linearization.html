@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Linearization at Equilibrium Points - ODE Methods{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Linearization at Equilibrium Points</h1>
+    <p class="page-description">Technique for analyzing nonlinear systems by approximating them with linear systems near equilibrium points using the Jacobian matrix.</p>
+</div>
+
+<div class="method-sections">
+    <section class="method-section">
+        <h2>Theory</h2>
+        <div class="theory-box">
+            <h3>Introduction</h3>
+            <p>For a nonlinear system of ODEs:</p>
+            <div class="equation">$$\frac{dx}{dt} = f(x, y), \quad \frac{dy}{dt} = g(x, y)$$</div>
+            <p>We can linearize the system near an equilibrium point $(x_0, y_0)$ where $f(x_0, y_0) = 0$ and $g(x_0, y_0) = 0$.</p>
+            
+            <h3>Jacobian Matrix</h3>
+            <p>The Jacobian matrix at an equilibrium point is:</p>
+            <div class="equation">$$J = \begin{bmatrix} \frac{\partial f}{\partial x} & \frac{\partial f}{\partial y} \\ \frac{\partial g}{\partial x} & \frac{\partial g}{\partial y} \end{bmatrix}\Bigg|_{(x_0, y_0)}$$</div>
+            
+            <h3>Linearized System</h3>
+            <p>The linearized system near $(x_0, y_0)$ is:</p>
+            <div class="equation">$$\frac{d}{dt}\begin{bmatrix} u \\ v \end{bmatrix} = J \begin{bmatrix} u \\ v \end{bmatrix}$$</div>
+            <p>where $u = x - x_0$ and $v = y - y_0$ are the deviations from the equilibrium point.</p>
+            
+            <h3>Eigenvalues and Stability</h3>
+            <p>The eigenvalues of the Jacobian matrix determine the local behavior:</p>
+            <ul>
+                <li><strong>Real, distinct, negative:</strong> Stable node (sink)</li>
+                <li><strong>Real, distinct, positive:</strong> Unstable node (source)</li>
+                <li><strong>Real, opposite signs:</strong> Saddle point (unstable)</li>
+                <li><strong>Complex with negative real part:</strong> Stable spiral</li>
+                <li><strong>Complex with positive real part:</strong> Unstable spiral</li>
+                <li><strong>Purely imaginary:</strong> Center (marginal stability)</li>
+            </ul>
+        </div>
+    </section>
+    
+    <section class="method-section">
+        <h2>Examples</h2>
+        
+        <div class="example-box">
+            <h3>Example 1: Simple Nonlinear System</h3>
+            <p><strong>Problem:</strong> Linearize the system $\frac{dx}{dt} = x(1-y)$, $\frac{dy}{dt} = y(x-1)$ at its equilibrium points</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> Find equilibrium points</p>
+                <div class="equation">$$x(1-y) = 0 \text{ and } y(x-1) = 0$$</div>
+                <p>Equilibrium points: $(0, 0)$ and $(1, 1)$</p>
+                
+                <p><strong>Step 2:</strong> Compute Jacobian matrix</p>
+                <div class="equation">$$J = \begin{bmatrix} \frac{\partial}{\partial x}[x(1-y)] & \frac{\partial}{\partial y}[x(1-y)] \\ \frac{\partial}{\partial x}[y(x-1)] & \frac{\partial}{\partial y}[y(x-1)] \end{bmatrix}$$</div>
+                <div class="equation">$$J = \begin{bmatrix} 1-y & -x \\ y & x-1 \end{bmatrix}$$</div>
+                
+                <p><strong>Step 3:</strong> Evaluate at $(0, 0)$</p>
+                <div class="equation">$$J(0,0) = \begin{bmatrix} 1 & 0 \\ 0 & -1 \end{bmatrix}$$</div>
+                <p>Eigenvalues: $\lambda_1 = 1$, $\lambda_2 = -1$ (saddle point - unstable)</p>
+                
+                <p><strong>Step 4:</strong> Evaluate at $(1, 1)$</p>
+                <div class="equation">$$J(1,1) = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$$</div>
+                <p>Eigenvalues: $\lambda = \pm i$ (center - marginal stability)</p>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <h3>Example 2: Predator-Prey Model</h3>
+            <p><strong>Problem:</strong> Linearize the Lotka-Volterra system $\frac{dx}{dt} = x(1-y)$, $\frac{dy}{dt} = y(x-1)$</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> Equilibrium points: $(0, 0)$ and $(1, 1)$</p>
+                
+                <p><strong>Step 2:</strong> At $(1, 1)$, the Jacobian is:</p>
+                <div class="equation">$$J(1,1) = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$$</div>
+                
+                <p><strong>Step 3:</strong> Characteristic equation</p>
+                <div class="equation">$$\det(J - \lambda I) = \lambda^2 + 1 = 0$$</div>
+                <p>Eigenvalues: $\lambda = \pm i$</p>
+                
+                <p><strong>Step 4:</strong> The linearized system has periodic solutions (center), indicating the nonlinear system has periodic orbits near this equilibrium.</p>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <h3>Example 3: Van der Pol Oscillator</h3>
+            <p><strong>Problem:</strong> Linearize $\frac{dx}{dt} = y$, $\frac{dy}{dt} = -x + \mu(1-x^2)y$ at $(0, 0)$</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> Verify $(0, 0)$ is an equilibrium point</p>
+                <div class="equation">$$f(0,0) = 0, \quad g(0,0) = 0$$</div>
+                
+                <p><strong>Step 2:</strong> Compute Jacobian</p>
+                <div class="equation">$$J = \begin{bmatrix} 0 & 1 \\ -1-2\mu xy & \mu(1-x^2) \end{bmatrix}$$</div>
+                
+                <p><strong>Step 3:</strong> Evaluate at $(0, 0)$</p>
+                <div class="equation">$$J(0,0) = \begin{bmatrix} 0 & 1 \\ -1 & \mu \end{bmatrix}$$</div>
+                
+                <p><strong>Step 4:</strong> Characteristic equation</p>
+                <div class="equation">$$\lambda^2 - \mu\lambda + 1 = 0$$</div>
+                <p>Eigenvalues: $\lambda = \frac{\mu \pm \sqrt{\mu^2 - 4}}{2}$</p>
+                <p>For small $\mu > 0$: unstable spiral (limit cycle)</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="method-section">
+        <h2>General Procedure</h2>
+        <div class="theory-box">
+            <h3>Step-by-Step Method</h3>
+            <ol>
+                <li><strong>Find equilibrium points:</strong> Solve $f(x, y) = 0$ and $g(x, y) = 0$ simultaneously</li>
+                <li><strong>Compute partial derivatives:</strong> Calculate $\frac{\partial f}{\partial x}$, $\frac{\partial f}{\partial y}$, $\frac{\partial g}{\partial x}$, $\frac{\partial g}{\partial y}$</li>
+                <li><strong>Form Jacobian matrix:</strong> $J = \begin{bmatrix} f_x & f_y \\ g_x & g_y \end{bmatrix}$</li>
+                <li><strong>Evaluate at equilibrium:</strong> Substitute $(x_0, y_0)$ into the Jacobian</li>
+                <li><strong>Find eigenvalues:</strong> Solve $\det(J - \lambda I) = 0$</li>
+                <li><strong>Classify stability:</strong> Use eigenvalues to determine local behavior</li>
+                <li><strong>Linearized system:</strong> $\frac{d}{dt}\begin{bmatrix} u \\ v \end{bmatrix} = J \begin{bmatrix} u \\ v \end{bmatrix}$ where $u = x - x_0$, $v = y - y_0$</li>
+            </ol>
+        </div>
+        
+        <div class="example-box">
+            <h3>Example 4: Complete Analysis</h3>
+            <p><strong>Problem:</strong> Analyze $\frac{dx}{dt} = x^2 - y$, $\frac{dy}{dt} = x - y$</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> Find equilibria</p>
+                <div class="equation">$$x^2 - y = 0, \quad x - y = 0$$</div>
+                <p>From second: $y = x$. Substitute: $x^2 - x = 0 \Rightarrow x(x-1) = 0$</p>
+                <p>Equilibrium points: $(0, 0)$ and $(1, 1)$</p>
+                
+                <p><strong>Step 2:</strong> Jacobian matrix</p>
+                <div class="equation">$$J = \begin{bmatrix} 2x & -1 \\ 1 & -1 \end{bmatrix}$$</div>
+                
+                <p><strong>Step 3:</strong> At $(0, 0)$:</p>
+                <div class="equation">$$J(0,0) = \begin{bmatrix} 0 & -1 \\ 1 & -1 \end{bmatrix}$$</div>
+                <p>Eigenvalues: $\lambda = \frac{-1 \pm \sqrt{1-4}}{2} = \frac{-1 \pm i\sqrt{3}}{2}$</p>
+                <p>Stable spiral (negative real part)</p>
+                
+                <p><strong>Step 4:</strong> At $(1, 1)$:</p>
+                <div class="equation">$$J(1,1) = \begin{bmatrix} 2 & -1 \\ 1 & -1 \end{bmatrix}$$</div>
+                <p>Eigenvalues: $\lambda = \frac{1 \pm \sqrt{1+4}}{2} = \frac{1 \pm \sqrt{5}}{2}$</p>
+                <p>Saddle point (one positive, one negative eigenvalue)</p>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+

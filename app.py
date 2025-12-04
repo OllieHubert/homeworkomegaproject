@@ -30,6 +30,14 @@ def integrating_factor():
 def characteristic_polynomials():
     return render_template('characteristic_polynomials.html')
 
+@app.route('/power-series')
+def power_series():
+    return render_template('power_series.html')
+
+@app.route('/linearization')
+def linearization():
+    return render_template('linearization.html')
+
 @app.route('/phase-portraits')
 def phase_portraits():
     return render_template('phase_portraits.html')

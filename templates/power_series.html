@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Power Series - ODE Methods{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Power Series Method</h1>
+    <p class="page-description">Method for solving ODEs by expressing the solution as a power series and finding recurrence relations for coefficients.</p>
+</div>
+
+<div class="method-sections">
+    <section class="method-section">
+        <h2>Homogeneous Solutions</h2>
+        <div class="theory-box">
+            <h3>Theory</h3>
+            <p>The power series method assumes a solution of the form:</p>
+            <div class="equation">$$y(x) = \sum_{n=0}^{\infty} a_n (x-x_0)^n$$</div>
+            <p>where $x_0$ is the point about which we expand (often $x_0 = 0$). We substitute this series into the ODE and equate coefficients of like powers to find a recurrence relation for the coefficients $a_n$.</p>
+            <p><strong>Key steps:</strong></p>
+            <ul>
+                <li>Assume $y = \sum_{n=0}^{\infty} a_n x^n$</li>
+                <li>Differentiate term-by-term: $y' = \sum_{n=1}^{\infty} n a_n x^{n-1}$, $y'' = \sum_{n=2}^{\infty} n(n-1) a_n x^{n-2}$</li>
+                <li>Substitute into the ODE</li>
+                <li>Shift indices to align powers of $x$</li>
+                <li>Set coefficients equal to zero to find recurrence relations</li>
+            </ul>
+        </div>
+        
+        <div class="example-box">
+            <h3>Example 1: Basic Power Series</h3>
+            <p><strong>Problem:</strong> Solve $y'' - y = 0$ using power series about $x = 0$</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> Assume power series solution</p>
+                <div class="equation">$$y = \sum_{n=0}^{\infty} a_n x^n$$</div>
+                <p><strong>Step 2:</strong> Differentiate</p>
+                <div class="equation">$$y' = \sum_{n=1}^{\infty} n a_n x^{n-1} = \sum_{n=0}^{\infty} (n+1) a_{n+1} x^n$$</div>
+                <div class="equation">$$y'' = \sum_{n=2}^{\infty} n(n-1) a_n x^{n-2} = \sum_{n=0}^{\infty} (n+2)(n+1) a_{n+2} x^n$$</div>
+                <p><strong>Step 3:</strong> Substitute into ODE</p>
+                <div class="equation">$$\sum_{n=0}^{\infty} (n+2)(n+1) a_{n+2} x^n - \sum_{n=0}^{\infty} a_n x^n = 0$$</div>
+                <p><strong>Step 4:</strong> Combine and set coefficients to zero</p>
+                <div class="equation">$$(n+2)(n+1) a_{n+2} - a_n = 0 \Rightarrow a_{n+2} = \frac{a_n}{(n+2)(n+1)}$$</div>
+                <p><strong>Step 5:</strong> Find pattern (separate even and odd terms)</p>
+                <div class="equation">$$a_{2k} = \frac{a_0}{(2k)!}, \quad a_{2k+1} = \frac{a_1}{(2k+1)!}$$</div>
+                <p><strong>Step 6:</strong> General solution</p>
+                <div class="equation">$$y = a_0 \sum_{k=0}^{\infty} \frac{x^{2k}}{(2k)!} + a_1 \sum_{k=0}^{\infty} \frac{x^{2k+1}}{(2k+1)!} = a_0 \cosh(x) + a_1 \sinh(x)$$</div>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <h3>Example 2: Airy's Equation</h3>
+            <p><strong>Problem:</strong> Solve $y'' - xy = 0$ using power series</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> Substitute power series</p>
+                <div class="equation">$$\sum_{n=0}^{\infty} (n+2)(n+1) a_{n+2} x^n - x \sum_{n=0}^{\infty} a_n x^n = 0$$</div>
+                <p><strong>Step 2:</strong> Shift index in second sum</p>
+                <div class="equation">$$\sum_{n=0}^{\infty} (n+2)(n+1) a_{n+2} x^n - \sum_{n=1}^{\infty} a_{n-1} x^n = 0$$</div>
+                <p><strong>Step 3:</strong> Recurrence relation</p>
+                <div class="equation">$$a_2 = 0, \quad a_{n+2} = \frac{a_{n-1}}{(n+2)(n+1)} \text{ for } n \geq 1$$</div>
+                <p><strong>Step 4:</strong> Solution involves Airy functions (special functions)</p>
+            </div>
+        </div>
+    </section>
+    
+    <section class="method-section">
+        <h2>Nonhomogeneous Solutions</h2>
+        <div class="theory-box">
+            <h3>Theory</h3>
+            <p>For nonhomogeneous ODEs:</p>
+            <div class="equation">$$y'' + p(x)y' + q(x)y = f(x)$$</div>
+            <p>The power series method works similarly, but we also expand $f(x)$ as a power series:</p>
+            <div class="equation">$$f(x) = \sum_{n=0}^{\infty} f_n x^n$$</div>
+            <p>Then we equate coefficients, which gives us both the homogeneous solution (from the recurrence relation) and the particular solution (from the forcing term's coefficients).</p>
+        </div>
+        
+        <div class="example-box">
+            <h3>Example 3: Nonhomogeneous with Polynomial</h3>
+            <p><strong>Problem:</strong> Solve $y'' - y = x^2$ using power series</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> Expand $x^2$ (already a polynomial)</p>
+                <div class="equation">$$x^2 = 0 \cdot x^0 + 0 \cdot x^1 + 1 \cdot x^2 + 0 \cdot x^3 + \cdots$$</div>
+                <p><strong>Step 2:</strong> From Example 1, we know the homogeneous solution</p>
+                <div class="equation">$$y_h = a_0 \cosh(x) + a_1 \sinh(x)$$</div>
+                <p><strong>Step 3:</strong> For particular solution, substitute $y_p = \sum_{n=0}^{\infty} b_n x^n$</p>
+                <div class="equation">$$\sum_{n=0}^{\infty} (n+2)(n+1) b_{n+2} x^n - \sum_{n=0}^{\infty} b_n x^n = x^2$$</div>
+                <p><strong>Step 4:</strong> Equate coefficients</p>
+                <div class="equation">$$2b_2 - b_0 = 0, \quad 6b_3 - b_1 = 0, \quad 12b_4 - b_2 = 1, \quad \ldots$$</div>
+                <p><strong>Step 5:</strong> Solve for $b_n$ and combine with homogeneous solution</p>
+            </div>
+        </div>
+        
+        <div class="example-box">
+            <h3>Example 4: Legendre's Equation</h3>
+            <p><strong>Problem:</strong> Solve $(1-x^2)y'' - 2xy' + n(n+1)y = 0$</p>
+            <div class="solution-steps">
+                <p><strong>Step 1:</strong> This is a famous ODE that leads to Legendre polynomials</p>
+                <p><strong>Step 2:</strong> Using power series method, we find that for integer $n$, the solution terminates as a polynomial</p>
+                <p><strong>Step 3:</strong> These are the Legendre polynomials $P_n(x)$</p>
+                <div class="equation">$$P_0(x) = 1, \quad P_1(x) = x, \quad P_2(x) = \frac{1}{2}(3x^2-1), \ldots$$</div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="interactive-section">
+        <h2>Try It Yourself</h2>
+        <div class="interactive-box">
+            <p>Power series method is complex and typically requires symbolic computation. For simple cases, try entering an ODE that can be solved using power series.</p>
+            <form id="solve-form" class="solve-form">
+                <input type="hidden" name="method" value="power_series">
+                <div class="form-group">
+                    <label for="ode-input">ODE:</label>
+                    <input type="text" id="ode-input" name="ode" placeholder="e.g., y'' - y = 0" required>
+                </div>
+                <button type="submit" class="btn-primary">Solve</button>
+            </form>
+            <div id="solution-result" class="solution-result"></div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('solve-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const ode = formData.get('ode');
+    
+    const resultDiv = document.getElementById('solution-result');
+    resultDiv.innerHTML = '<p>Solving...</p>';
+    
+    try {
+        const response = await fetch('/api/solve-ode', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({method: 'power_series', ode: ode})
+        });
+        
+        const data = await response.json();
+        if (data.success) {
+            resultDiv.innerHTML = `
+                <h4>Solution:</h4>
+                <div class="equation">$$${data.solution}$$</div>
+                <p><strong>Steps:</strong></p>
+                <ul>${data.steps.map(s => `<li>${s}</li>`).join('')}</ul>
+            `;
+        } else {
+            resultDiv.innerHTML = `<p class="error">Error: ${data.error}</p>`;
+        }
+    } catch (error) {
+        resultDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+    }
+    
+    MathJax.typesetPromise([resultDiv]);
+});
+</script>
+{% endblock %}
+
