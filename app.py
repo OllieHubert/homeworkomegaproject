@@ -153,7 +153,7 @@ def generate_phase_portrait():
             # dx/dt = -x, dy/dt = -y
             create_nodal_sink_portrait(ax, x_range, y_range)
         elif portrait_type == 'spiral':
-            # dx/dt = -x - y, dy/dt = x - y
+            # dx/dt = -x + y, dy/dt = -x - y (stable spiral)
             create_spiral_portrait(ax, x_range, y_range)
         elif portrait_type == 'center':
             # dx/dt = y, dy/dt = -x
@@ -206,12 +206,17 @@ def create_nodal_sink_portrait(ax, x_range, y_range):
     ax.axvline(x=0, color='k', linewidth=0.5)
 
 def create_spiral_portrait(ax, x_range, y_range):
-    """Create spiral phase portrait"""
+    """Create spiral phase portrait
+    System: dx/dt = -x + y, dy/dt = -x - y
+    Jacobian: [[-1, 1], [-1, -1]]
+    Eigenvalues: -1 ± i (stable spiral)
+    """
     x = np.linspace(x_range[0], x_range[1], 20)
     y = np.linspace(y_range[0], y_range[1], 20)
     X, Y = np.meshgrid(x, y)
-    U = -X - Y
-    V = X - Y
+    # dx/dt = -x + y, dy/dt = -x - y (gives stable spiral)
+    U = -X + Y
+    V = -X - Y
     ax.streamplot(X, Y, U, V, density=1.5, color='blue', linewidth=1)
     ax.set_xlabel('x')
     ax.set_ylabel('y')
